@@ -1,14 +1,33 @@
-# Edie chatbot
+# Edie Chatbot
 
-## what is edie?
-- Edie chatbot is a discord selfbot chatbot that is similar to a markov chain. With proper training data it can be pretty smart.
-- Edie can be used as a selfbot or a normal bot, it is up to you weather you want to use it as a selfbot or a normal bot.
-- For more information on how to use edie as a selfbot or a normal bot please read the README.md in the selfbot and bot folders.
+Status: legacy cleanup.
 
-## notice
+Edie Chatbot is an early experiment in chat-style response generation. The project is being cleaned up so it can become a compliant bot and offline dataset playground instead of a selfbot-era Discord script.
 
-As always I am not responsible for any bans or anything that happens to your account or computer while using this program I am not responsible for any damage caused by this program or any other program I make or any other program you use you are responsible for your own actions and I am not responsible for any actions you take with this program or any other program i make or any other program you use.
+## What Changed
 
-## why is this going open src?
-- This version of edie is outdated to me and people have been requesting it's release.
-- following this release any modles that become outdated will become open src
+- Removed the selfbot implementation and bundled dependency archive.
+- Removed the old Discord bot dependency archive and selfbot-tainted lock file.
+- Added a local response engine in `src/` with Node tests.
+- Moved training work into `edie-chatbot-trainer`, which now works offline from approved local exports.
+
+## Quick Start
+
+```bash
+npm test
+npm run demo
+```
+
+## Next Rebuild
+
+The next active version should include:
+
+- official bot-account setup only
+- `.env.example` instead of hardcoded secrets
+- a small local Markov or retrieval engine that can run without Discord
+- tests for filtering, deduplication, and response selection
+- clear privacy notes for any message data
+
+## Safety
+
+Do not use user-account tokens, selfbot libraries, or non-consensual message collection.
